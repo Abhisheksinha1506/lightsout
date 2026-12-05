@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lightsout-cli.vercel.app/sitemap.xml
