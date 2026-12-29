@@ -362,3 +362,13 @@ Bug reports, ideas and pull requests are welcome. Read
 ## License
 
 lightsout is released under the [MIT License](LICENSE.md).
+
+## Makefile Targets
+
+| Target | Description |
+| :--- | :--- |
+| `make local-build` / `make build-go` | Build the Go binary locally |
+| `make test-go` | Run Go unit tests |
+| `make local-lint` | Run local linters (`lint-golangci`, `lint-gomod`, `lint-goreleaser`, `lint-hadolint`) |
+| `make docker-lint` / `make lint-in-docker` | Run linters inside the dev Docker container (`build-docker-dev-lint`) |
+| `make install-hooks` | Install Git pre-commit hooks |
