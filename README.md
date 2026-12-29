@@ -190,6 +190,9 @@ If the config file exists but can't be read, lightsout stops before quitting
 anything. `lightsout keep` and `unkeep` rewrite the file, so comments in it
 are lost.
 
+
+![lightsout Architecture](docs/architecture.svg)
+
 ## FAQ
 
 **Will I lose unsaved work?** No. lightsout sends the same request as
@@ -331,4 +334,3 @@ Bug reports, ideas and pull requests are welcome. Read
 ## License
 
 lightsout is released under the [MIT License](LICENSE.md).
-
