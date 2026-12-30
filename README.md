@@ -35,29 +35,16 @@ quit, except the terminal you run it from and any apps you tell it to keep.
 ![lightsout --dry-run in a terminal: the LIGHTS OUT banner, "Keeping Claude open (you're running lightsout from it)", then the apps that would be asked to quit, and "lightsout keep Spotify"](assets/demo.gif)
 
 
-![lightsout Architecture](docs/architecture.svg)
-
-<details>
-<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
-
 ```mermaid
-flowchart TB
-    subgraph Entry["1. Entry & Interface (Source)"]
-        UI["go.mod, Makefile"]
-    end
-    subgraph Core["2. Audited Code Modules"]
-        Logic["pkg, .github, site"]
-    end
-    subgraph Data["3. State, Assets & Integrations"]
-        Store["Local Runtime"]
-        Audit["[AUDIT] All core CI/test/packaging checks present"]
-    end
-    UI -->|"Invokes / Events"| Logic
-    Logic -->|"Reads / Writes"| Store
-    Logic -.->|"Audit Finding"| Audit
+flowchart LR
+    Run["lightsout"] --> Conf["Read list of apps to keep"]
+    Conf --> List["List running apps"]
+    List --> Pick["Remove kept apps<br/>and apply options"]
+    Pick --> Quit["Ask each remaining app to quit"]
+    Quit --> Wait["Wait for apps or windows to close"]
+    List -.-> OS["macOS: NSWorkspace<br/>Linux: wmctrl<br/>Windows: Win32 API"]
+    Quit -.-> OS
 ```
-
-</details>
 
 ## Install
 
